@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Bestie 💙</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow-x: hidden;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+/* BLUE HEADING */
+h1 {
+    font-size: 42px;
+    font-weight: 900;
+    color: blue;
+}
+
+/* BUTTONS */
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* YES BUTTON */
+.yesBtn {
+    background: red;
+}
+
+/* NO BUTTON */
+.noBtn {
+    background: black;
+}
+
+/* GREEN "ARE YOU EXCITED" BUTTON */
+.excitedBtn {
+    background: green;
+    color: white;
+}
+
+.section {
+    display: none;
+    margin-top: 40px;
+}
+
+img {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+p {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px;
+    line-height: 1.6;
+}
+
+/* TEXT ABOVE PHOTO */
+.photoText {
+    font-size: 24px;
+    font-weight: bold;
+    animation: colorChange 4s infinite;
+}
+
+/* ONLY for photo text animation */
+@keyframes colorChange {
+    0%   { color: red; }
+    25%  { color: blue; }
+    50%  { color: green; }
+    75%  { color: purple; }
+    100% { color: red; }
+}
+
+/* FLOATING HEARTS */
+.emoji {
+    position: fixed;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🎉 Happy Birthday My Besti 💙 🎂</h1>
+
+    <button class="yesBtn" onclick="showStep1()">YES ❤️</button>
+    <button class="noBtn" onclick="noClick()">NO ❌</button>
+</div>
+
+<div id="step1" class="section">
+    <p>I think you will be surprised what I did for you… 😌</p>
+    <button class="excitedBtn" onclick="startSurprise()">Are you excited? ❤️</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="a.mp3" type="audio/mpeg">
+</audio>
+
+<div id="photoSection" class="section">
+    <div class="photoText">
+        🎉 Happy Birthday My Dear 🤗 👫 💙
+    </div>
+    <img src="d.jpg" alt="Best Friend Photo">
+</div>
+
+<div id="textSection" class="section">
+    <p>
+        Thank you for being the kind of friend who makes the hard days easier  
+        and the good days unforgettable 💙<br><br>
+
+        You're not just my friend… 💙<br><br>
+
+        Our friendship has been 10 years strong.  
+        I love being with you, babulu 💙<br><br>
+
+        I may not have a reason, but I know one thing—  
+        you make my life better with your friendship and support every day 💙<br><br>
+
+        Once again… Happy Birthday my besti 🎉💙
+    </p>
+</div>
+
+<script>
+function showStep1() {
+    document.getElementById("step1").style.display = "block";
+}
+
+function startSurprise() {
+    document.getElementById("bgMusic").play();
+
+    document.getElementById("photoSection").style.display = "block";
+
+    setInterval(createHeart, 400);
+
+    setTimeout(function() {
+        document.getElementById("textSection").style.display = "block";
+    }, 3000);
+}
+
+/* NO BUTTON MESSAGE */
+function noClick() {
+    alert("😜 Ooo pandiii! YES button click cheyye!");
+}
+
+function createHeart() {
+    const hearts = ["❤️","💖","💘","💝","💗"];
+    const heart = document.createElement("div");
+    heart.classList.add("emoji");
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+</script>
+
+</body>
+</html>
